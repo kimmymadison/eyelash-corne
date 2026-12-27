@@ -25,12 +25,14 @@
 
 / {
     behaviors {
-        StickyShiftCapsWord: StickyShiftCapsWord {
-            compatible = "zmk,behavior-tap-dance";
-            label = "STICKYSHIFTCAPSWORD";
-            #binding-cells = <0>;
-            bindings = <&sk LEFT_SHIFT>, <&caps_word>;
-        };
+    };
+
+    StickyShiftCapsWord: StickyShiftCapsWord {
+        compatible = "zmk,behavior-tap-dance";
+        bindings = <&sk LEFT_SHIFT>, <&caps_word>;
+
+        label = "STICKYSHIFTCAPSWORD";
+        #binding-cells = <0>;
     };
 
     keymap {
@@ -56,8 +58,8 @@
                                        &trans         &trans        &trans                                                                     &trans     &trans     &trans
             >;
 
-            label = "SYMBOL";
             sensor-bindings = <&none>;
+            label = "SYMBOL";
         };
 
         number {
@@ -68,12 +70,11 @@
                            &trans   &trans   &trans                                               &kp N0  &kp SPACE  &kp RET
             >;
 
-            label = "NUMBER";
             sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOLUME_DOWN>;
+            label = "NUMBER";
         };
 
         system {
-            display-name = "SYSTEM";
             bindings = <
 &rgb_ug RGB_EFR  &rgb_ug RGB_EFF    &rgb_ug RGB_SPD  &rgb_ug RGB_SPI  &rgb_ug RGB_BRD  &rgb_ug RGB_BRI                                &mmv MOVE_UP                     &kp K_UNDO  &kp K_PASTE  &kp K_COPY  &kp K_CUT  &kp K_REDO  &sys_reset
 &bt BT_CLR       &bt BT_SEL 0       &bt BT_SEL 1     &bt BT_SEL 2     &bt BT_SEL 3     &bt BT_SEL 4                   &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &kp LEFT    &kp DOWN     &kp UP      &kp RIGHT  &kp RIGHT   &bootloader
@@ -82,6 +83,8 @@
             >;
 
             sensor-bindings = <&none>;
+            display-name = "SYSTEM";
         };
     };
 };
+
