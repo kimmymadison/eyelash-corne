@@ -25,65 +25,12 @@
 
 / {
     behaviors {
-        td0: td0 {
+        StickyShiftCapsWord: StickyShiftCapsWord {
             compatible = "zmk,behavior-tap-dance";
-            display-name = "Shift/Caps Lock Tap Dance";
+            label = "STICKYSHIFTCAPSWORD";
             #binding-cells = <0>;
-            bindings = <&kp LEFT_SHIFT>, <&kp CAPS>;
+            bindings = <&sk LEFT_SHIFT>, <&caps_word>;
         };
-
-        hrm_left: hrm_left {
-            compatible = "zmk,behavior-hold-tap";
-            label = "HRM_LEFT";
-            bindings = <&kp>, <&kp>;
-
-            #binding-cells = <2>;
-            flavor = "tap-preferred";
-            tapping-term-ms = <250>;
-            quick-tap-ms = <300>;
-            require-prior-idle-ms = <150>;
-            hold-trigger-on-release;
-            hold-trigger-key-positions = <6 7 20 21 22 35 36 45 46 47 8 9 10 11 12 23 24 25 26 27 37 38 39 40 41 19 34 44 43 42>;
-        };
-
-        hrm_right: hrm_right {
-            compatible = "zmk,behavior-hold-tap";
-            label = "HRM_RIGHT";
-            bindings = <&kp>, <&kp>;
-
-            #binding-cells = <2>;
-            flavor = "tap-preferred";
-            tapping-term-ms = <250>;
-            quick-tap-ms = <300>;
-            require-prior-idle-ms = <150>;
-            hold-trigger-on-release;
-            hold-trigger-key-positions = <0 1 2 3 4 5 13 14 15 16 17 18 28 29 30 31 32 33 34 42 43 44 19 20 21 35 6 45 46 47>;
-        };
-
-        layer_tap: layer_tap {
-            compatible = "zmk,behavior-hold-tap";
-            label = "LAYER_TAP";
-            bindings = <&mo>, <&kp>;
-
-            #binding-cells = <2>;
-            quick-tap-ms = <150>;
-            flavor = "balanced";
-            tapping-term-ms = <170>;
-        };
-    };
-
-    rgb_encoder: rgb_encoder {
-        compatible = "zmk,behavior-sensor-rotate";
-        #sensor-binding-cells = <0>;
-        bindings = <&rgb_ug RGB_BRI>, <&rgb_ug RGB_BRD>;
-    };
-
-    scroll_encoder: scroll_encoder {
-        compatible = "zmk,behavior-sensor-rotate";
-        #sensor-binding-cells = <0>;
-        bindings = <&msc SCRL_DOWN>, <&msc SCRL_UP>;
-
-        tap-ms = <30>;
     };
 
     keymap {
@@ -92,57 +39,33 @@
         qwerty {
             display-name = "QWERTY";
             bindings = <
-&kp GRAVE       &kp Q             &kp W             &kp E                &kp R              &kp T                                                 &mmv MOVE_UP                     &kp Y               &kp U               &kp I               &kp O              &kp P                 &kp MINUS
-&caps_word      &hrm_left LGUI A  &hrm_left LALT S  &hrm_left LCTRL D    &hrm_left LSHFT F  &kp G                                 &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &kp H               &hrm_right RSHFT J  &hrm_right RCTRL K  &hrm_right RALT L  &hrm_right RGUI SEMI  &kp SQT
-&kp LEFT_SHIFT  &kp Z             &kp X             &kp C                &kp V              &kp B                   &kp C_MUTE                    &mmv MOVE_DOWN                   &kp N               &kp M               &kp COMMA           &kp DOT            &kp FSLH              &kp TAB
-                                                    &layer_tap 6 DELETE  &layer_tap 5 ESC   &layer_tap 4 BACKSPACE                                                                 &layer_tap 3 SPACE  &layer_tap 5 ENTER  &layer_tap 7 TAB
+&kp ESC   &kp Q  &kp W  &kp E      &kp R                 &kp T                        &kp UP_ARROW             &kp Y  &kp U      &kp I      &kp O    &kp P     &kp BSPC
+&kp TAB   &kp A  &kp S  &kp D      &lt 3 F               &kp G              &kp LEFT  &kp RET       &kp RIGHT  &kp H  &kp J      &kp K      &kp L    &kp SEMI  &kp SQT
+&kp LALT  &kp Z  &kp X  &kp C      &kp V                 &kp B  &kp LGUI              &kp DOWN                 &kp N  &kp M      &kp COMMA  &kp DOT  &kp FSLH  &kp MINUS
+                        &kp LCTRL  &StickyShiftCapsWord  &sl 2                                                 &sl 1  &kp SPACE  &kp RET
             >;
 
-            sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOLUME_DOWN>;
-        };
-
-        colemak {
-            display-name = "COLEMAK";
-            bindings = <
-&kp GRAVE       &kp Q             &kp W             &kp F                &kp P              &kp B                                          &kp UP                &kp J               &kp L               &kp U               &kp Y              &kp APOS           &kp MINUS
-&caps_word      &hrm_left LGUI A  &hrm_left LALT R  &hrm_left LCTRL S    &hrm_left LSHFT T  &kp G                                &kp LEFT  &kp ENTER  &kp RIGHT  &kp M               &hrm_right RSHFT N  &hrm_right RCTRL E  &hrm_right RALT I  &hrm_right RGUI O  &kp SEMI
-&kp LEFT_SHIFT  &kp Z             &kp X             &kp C                &kp D              &kp V                   &kp SPACE              &kp DOWN              &kp K               &kp H               &kp COMMA           &kp DOT            &kp FSLH           &kp TAB
-                                                    &layer_tap 6 DELETE  &layer_tap 5 ESC   &layer_tap 4 BACKSPACE                                               &layer_tap 3 SPACE  &layer_tap 5 ENTER  &layer_tap 7 TAB
-            >;
-
-            sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOLUME_DOWN>;
-        };
-
-        engram {
-            display-name = "ENGRAM";
-            bindings = <
-&kp GRAVE       &kp B             &kp Y             &kp O                &kp U              &kp APOS                                       &kp UP                &kp SEMI            &kp L               &kp D               &kp W              &kp V              &kp Z
-&caps_word      &hrm_left LGUI C  &hrm_left LALT I  &hrm_left LCTRL E    &hrm_left LSHFT A  &kp COMMA                            &kp LEFT  &kp ENTER  &kp RIGHT  &kp DOT             &hrm_right RSHFT H  &hrm_right RCTRL T  &hrm_right RALT S  &hrm_right RGUI N  &kp Q
-&kp LEFT_SHIFT  &kp G             &kp X             &kp J                &kp K              &kp MINUS               &kp SPACE              &kp DOWN              &kp FSLH            &kp R               &kp M               &kp F              &kp P              &kp TAB
-                                                    &layer_tap 6 DELETE  &layer_tap 5 ESC   &layer_tap 4 BACKSPACE                                               &layer_tap 3 SPACE  &layer_tap 5 ENTER  &layer_tap 7 TAB
-            >;
-
-            sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOLUME_DOWN>;
+            sensor-bindings = <&none>;
         };
 
         symbol {
             bindings = <
-&kp EXCLAMATION  &kp LEFT_BRACE  &kp SQT    &kp DOUBLE_QUOTES  &kp RIGHT_BRACE   &kp QUESTION                                     &mmv MOVE_UP                     &kp ENTER   &kp LS(TAB)           &kp TAB           &kp SPACE          &kp BACKSPACE          &kp PERCENT
-&kp HASH         &kp CARET       &kp EQUAL  &kp UNDERSCORE     &kp DOLLAR        &kp ASTERISK                     &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &kp PERIOD  &kp GRAVE             &kp AMPERSAND     &kp PLUS           &kp AT                 &kp COLON
-&kp TILDE        &kp LESS_THAN   &kp PIPE   &kp MINUS          &kp GREATER_THAN  &kp SLASH      &kp SCROLLLOCK                    &mmv MOVE_DOWN                   &kp COMMA   &kp LEFT_PARENTHESIS  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp RIGHT_PARENTHESIS  &kp BACKSLASH
-                                            &kp PERCENT        &kp COLON         &kp SEMICOLON                                                                     &trans      &trans                &trans
+&kp ESC   &kp LS(EXCL)  &kp LS(AT)     &kp LS(POUND)  &kp LS(LPAR)  &kp LS(RPAR)                              &mmv MOVE_UP                     &kp SPACE  &kp SPACE  &kp SPACE  &kp SPACE  &kp SPACE  &kp BSPC
+&kp TAB   &kp LS(DLLR)  &kp LS(PRCNT)  &kp LS(CARET)  &kp LBKT      &kp RBKT                  &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &kp SPACE  &kp SPACE  &kp SPACE  &kp SPACE  &kp SPACE  &kp SPACE
+&kp LALT  &kp LS(AMPS)  &kp LS(STAR)   &kp LS(LPAR)   &kp LS(LBRC)  &kp LS(RBRC)  &kp LGUI                    &mmv MOVE_DOWN                   &kp SPACE  &kp SPACE  &kp SPACE  &kp SPACE  &kp SPACE  &kp SPACE
+                                       &trans         &trans        &trans                                                                     &trans     &trans     &trans
             >;
 
             label = "SYMBOL";
-            sensor-bindings = <&scroll_encoder>;
+            sensor-bindings = <&none>;
         };
 
         number {
             bindings = <
-&kp F1           &kp F2    &kp F3    &kp F4     &kp F5     &kp F6                             &kp UP                &kp PERCENT   &kp N7     &kp N8   &kp N9  &kp EQUAL  &kp BACKSPACE
-&kp F7           &kp F8    &kp F9    &kp F10    &kp F11    &kp F12                  &kp LEFT  &kp ENTER  &kp RIGHT  &kp PLUS      &kp N4     &kp N5   &kp N6  &kp MINUS  &kp ENTER
-&kp PRINTSCREEN  &mkp MB5  &mkp MB4  &mkp LCLK  &mkp MCLK  &mkp RCLK  &kp C_MUTE              &kp DOWN              &kp ASTERISK  &kp N1     &kp N2   &kp N3  &kp FSLH   &kp CARET
-                                     &trans     &trans     &trans                                                   &kp N0        &kp COMMA  &kp DOT
+&kp ESC   &kp F1  &kp F2   &kp F3   &kp F4   &kp SPACE                        &kp PG_UP           &kp N7  &kp N8     &kp N9   &none         &none      &kp BACKSPACE
+&kp TAB   &kp F5  &kp F6   &kp F7   &kp F8   &kp SPACE              &kp HOME  &kp ENTER  &kp END  &kp N4  &kp N5     &kp N6   &kp LS(PLUS)  &kp EQUAL  &kp DEL
+&kp LALT  &kp F9  &kp F10  &kp F11  &kp F12  &kp SPACE  &kp LGUI              &kp PG_DN           &kp N1  &kp N2     &kp N3   &kp DOT       &kp FSLH   &kp BSLH
+                           &trans   &trans   &trans                                               &kp N0  &kp SPACE  &kp RET
             >;
 
             label = "NUMBER";
@@ -158,29 +81,7 @@
                                                      &trans           &trans           &trans                                                                          &trans      &trans       &trans
             >;
 
-            sensor-bindings = <&rgb_encoder>;
-        };
-
-        gaming {
-            bindings = <
-&kp T  &kp TAB    &kp Q  &kp W      &kp E    &kp R                        &trans          &trans    &trans      &trans            &trans      &trans    &trans
-&kp G  &kp LSHFT  &kp A  &kp S      &kp D    &kp F                &trans  &trans  &trans  &trans    &trans      &trans            &trans      &trans    &trans
-&kp B  &kp LCTRL  &kp Z  &kp X      &kp C    &kp V      &trans            &trans          &kp C_RW  &kp C_PREV  &kp C_PLAY_PAUSE  &kp C_NEXT  &kp C_FF  &trans
-                         &kp ENTER  &kp ESC  &kp SPACE                                    &trans    &trans      &trans
-            >;
-
-            label = "GAMING";
-        };
-
-        lower {
-            bindings = <
-&to 0   &to 1   &to 2   &trans  &trans  &trans                    &trans          &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans            &trans          &trans  &trans  &trans  &trans  &trans  &trans
-                        &tog 6  &tog 5  &tog 4                                    &tog 3  &tog 5  &trans
-            >;
-
-            label = "LOWER";
+            sensor-bindings = <&none>;
         };
     };
 };
