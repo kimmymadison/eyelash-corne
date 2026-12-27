@@ -46,7 +46,7 @@
         compatible = "zmk,behavior-sensor-rotate";
         label = "ZOOMINZOOMOUT";
         #sensor-binding-cells = <0>;
-        bindings = <&kp LC(EQUAL)>, <&kp MINUS>;
+        bindings = <&kp LC(EQUAL)>, <&kp LC(MINUS)>;
     };
 
     keymap {
