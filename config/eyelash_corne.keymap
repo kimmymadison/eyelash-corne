@@ -42,6 +42,13 @@
         bindings = <&msc SCRL_UP>, <&msc SCRL_DOWN>;
     };
 
+    zoominzoomout: zoominzoomout {
+        compatible = "zmk,behavior-sensor-rotate";
+        label = "ZOOMINZOOMOUT";
+        #sensor-binding-cells = <0>;
+        bindings = <&kp LC(EQUAL)>, <&kp MINUS>;
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
@@ -54,7 +61,7 @@
                         &kp LCTRL  &StickyShiftCapsWord  &sl 2                                                 &sl 1  &kp SPACE  &kp RET
             >;
 
-            sensor-bindings = <&knobscroll>;
+            sensor-bindings = <&zoominzoomout>;
         };
 
         symbol {
@@ -66,6 +73,7 @@
             >;
 
             label = "SYMBOL";
+            sensor-bindings = <&knobscroll>;
         };
 
         number {
